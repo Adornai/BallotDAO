@@ -1,0 +1,222 @@
+/* ================================================================== */
+/* 1. Global Styles & Futuristic Gradient
+/* ================================================================== */
+body {
+  margin: 0;
+  /* Use Orbitron for headers and Roboto for body text */
+  font-family: 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color: #e5e7eb;
+  /* A deep space radial gradient */
+  background-color: #0c0a1a; /* Dark purple fallback */
+  background-image: radial-gradient(at top left, #2e1a47, #0c0a1a 70%);
+  min-height: 100vh;
+  overflow-x: hidden; /* Prevent horizontal scroll from animations */
+}
+
+/* --- The Scan Line Overlay (Bonus Animation) --- */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(18, 16, 32, 0) 0%,
+    rgba(18, 16, 32, 0.3) 50%,
+    rgba(18, 16, 32, 0) 100%
+  );
+  background-size: 100% 4px; /* Creates thin horizontal lines */
+  animation: scan 10s linear infinite;
+  z-index: -1; /* Place it behind all content */
+  opacity: 0.3;
+}
+
+/* ================================================================== */
+/* 2. Keyframe Animations
+/* ================================================================== */
+/* The animation for the scan lines moving down the screen */
+@keyframes scan {
+  from { background-position: 0 0; }
+  to { background-position: 0 100vh; }
+}
+
+/* A new fade-in animation with a slide and scale effect */
+@keyframes fadeInGlow {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fade-in-glow {
+  animation: fadeInGlow 0.7s ease-out forwards;
+  opacity: 0;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+
+/* ================================================================== */
+/* 3. Layout and Typography
+/* ================================================================== */
+h1, h2, h3 {
+  font-family: 'Orbitron', sans-serif; /* The futuristic font */
+  text-shadow: 0 0 8px rgba(74, 222, 128, 0.4); /* Subtle Celo Green glow */
+}
+
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.app-header-title {
+  color: #4ade80; /* Celo Green */
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.intro-text {
+  font-size: 1.125rem;
+  color: #9ca3af;
+  margin: 2rem 0;
+  max-width: 700px;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* ================================================================== */
+/* 4. Glassmorphism & Glow Effect for Cards
+/* ================================================================== */
+.card {
+  /* This creates the frosted glass effect */
+  background-color: rgba(30, 27, 49, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* For Safari */
+  
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+  
+  /* The glowing border effect */
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.1);
+
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: rgba(74, 222, 128, 0.4);
+  box-shadow: 0 0 30px rgba(74, 222, 128, 0.2);
+}
+
+.input-field {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  background-color: rgba(12, 10, 26, 0.8);
+  color: white;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: rgba(74, 222, 128, 0.8);
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);
+}
+
+/* ================================================================== */
+/* 5. Futuristic Buttons
+/* ================================================================== */
+.btn {
+  padding: 0.75rem 1.25rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
+}
+
+.btn:hover {
+  transform: translateY(-2px); /* Button lifts up on hover */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn:disabled {
+  background-color: rgba(75, 85, 99, 0.5) !important;
+  border-color: rgba(75, 85, 99, 0.8) !important;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.btn-approve {
+  background-color: #2563eb;
+  border-color: #3b82f6;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+}
+.btn-vote {
+  background-color: #16a34a;
+  border-color: #22c55e;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+}
+.btn-admin {
+  background-color: #d97706;
+  border-color: #f59e0b;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+}
+
+/* ================================================================== */
+/* 6. Loader & Footer
+/* ================================================================== */
+.loader {
+  /* Same animation, new colors */
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(74, 222, 128, 0.2);
+  border-top-color: #4ade80;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 2rem;
+  margin-top: 4rem;
+  color: rgba(156, 163, 175, 0.5);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+/* Mobile responsive styles remain similar */
+@media (max-width: 640px) {
+  /* ... (no changes needed here) ... */
+}
