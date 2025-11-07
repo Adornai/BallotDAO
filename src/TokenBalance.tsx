@@ -190,8 +190,8 @@ export function TokenBalance() {
       <h3 style={{ borderTop: "1px solid #374151", paddingTop: "1rem" }}>Your Vote Tokens:</h3>
       {isLoading && <p>Loading balance...</p>}
       {balance !== undefined && (
-        <p style={{ fontSize: "1.5rem", fontWeight: "700", color: "#4ade80" }}>
-          {formatEther(balance as bigint)} VotePoints
+        <p style={{ fontSize: "1.5rem", fontWeight: "700", color: "#4a9bdeff" }}>
+          {formatEther(balance as bigint)} VoteTokens
         </p>
       )}
     </div>

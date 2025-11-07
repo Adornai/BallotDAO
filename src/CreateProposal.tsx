@@ -64,7 +64,7 @@ export function CreateProposal({ onProposalCreated }: CreateProposalProps) {
 
   const handleCreateProposal = async () => {
     if (!proposalName) {
-      alert("Please enter a proposal name");
+      alert("Please enter a candiate name");
       return;
     }
     
@@ -85,7 +85,7 @@ export function CreateProposal({ onProposalCreated }: CreateProposalProps) {
     }, 
     {
       onSuccess: () => {
-        console.log("Proposal created! Refetching list...");
+        console.log("Candiate created! Refetching list...");
         onProposalCreated(); // This calls 'refetch'
         setProposalName(""); // Clear the input box
       }
@@ -94,21 +94,21 @@ export function CreateProposal({ onProposalCreated }: CreateProposalProps) {
 
   return (
     <div className="admin-form" style={{ marginTop: "1rem" }}>
-      <h3>Admin: Create Proposal</h3>
+      <h3>Admin: Create Candiates</h3>
       <input
         type="text"
-        placeholder="Proposal Name (e.g., 'Candidate A')"
+        placeholder="Candiate Name"
         value={proposalName}
         onChange={(e) => setProposalName(e.target.value)}
         className="input-field"
       />
       <button onClick={handleCreateProposal} disabled={isPending} className="btn btn-admin">
-        {isPending ? "Creating..." : "Create Proposal"}
+        {isPending ? "Creating..." : "Create Candiate"}
         
       </button>
 
       {/* I updated this text to be more accurate */}
-      {isSuccess && <p style={{ color: "green" }}>Proposal submitted! List will update upon confirmation.</p>}
+      {isSuccess && <p style={{ color: "green" }}>Candiate submitted! List will update upon confirmation.</p>}
       {error && <p style={{ color: "green", marginTop: "10px" }}>Error: {error?.message}</p>}
     </div>
   );

@@ -12,6 +12,7 @@ import { MintToken } from "./MintToken";
 import { VoteComponent } from "./VoteComponent";
 import { TokenBalance } from "./TokenBalance";
 import Footer from "./Footer";
+import { formatEther } from "viem";
 
 // --- PASTE YOUR VOTING CONTRACT INFO HERE ---
 const VOTING_CONTRACT_ADDRESS = "0x1f17536a43312765C3c89107364022Dc34ca352c";
@@ -114,6 +115,9 @@ function App() {
     abi: VOTING_CONTRACT_ABI,
     functionName: "getAllProposals",
     chainId: celoSepolia.id,
+    query: {
+      refetchInterval: 5000, // Refetch every 5 seconds to catch new votes
+    }
   });
 
   return (
@@ -161,17 +165,17 @@ function App() {
 
       {/* This "Available Proposals" section is visible to everyone */}
       <div className="fade-in delay-3">
-        <h2 style={{ fontSize: "1.75rem", marginBottom: "1rem" }}>Available Proposals</h2>
-        {isLoading && <p>Loading proposals...</p>}
+        <h2 style={{ fontSize: "1.75rem", marginBottom: "1rem" }}>Available Candiates</h2>
+        {isLoading && <p>Loading Candiates...</p>}
         {proposals && (
           <ul style={{ paddingLeft: 0, listStyleType: "none", display: "flex", flexDirection: "column", gap: "1rem" }}>
             {(proposals as Proposal[]).map((proposal, index) => (
               <React.Fragment key={index}>
                 <li key={index} className="card">
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span style={{ fontSize: "1.25rem", fontWeight: "600" }}>{proposal.name}</span>
-                  <span style={{ color: "#4ade80", fontWeight: "700" }}>Votes: {proposal.voteCount.toString()}</span>
-                </div> (Votes: {proposal.voteCount.toString()})
+                  <span style={{ fontSize: "1.25rem", fontWeight: "800" }}>{proposal.name}</span>
+                  <span style={{ color: "#81a2ffff", fontWeight: "900" }}>Votes: {proposal.voteCount.toString()}</span>
+                </div> (Votes: {formatEther(proposal.voteCount)})
                 </li>
                 {/* This part is unchanged: VoteComponent shows if any user is connected */}
                 {address && (
@@ -182,7 +186,7 @@ function App() {
           </ul>
         )}
         {proposals && (proposals as Proposal[]).length === 0 && (
-          <p style={{ color: "#6b7280" }}>No proposals have been created yet. Ask the admin to create one!</p>
+          <p style={{ color: "#6b7280" }}>No Candiates have been created yet. Ask the admin to create one!</p>
         )}
       </div>
       <Footer />

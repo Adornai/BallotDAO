@@ -60,7 +60,7 @@ export function MintToken() {
       />
       <input
         type="text"
-        placeholder="Amount (e.g., 100)"
+        placeholder="Amount (1)"
         value={mintAmount}
         onChange={(e) => setMintAmount(e.target.value)}
         className="input-field"

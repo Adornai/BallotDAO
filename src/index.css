@@ -10,8 +10,8 @@ body {
 
   color: #e5e7eb;
   /* A deep space radial gradient */
-  background-color: #0c0a1a; /* Dark purple fallback */
-  background-image: radial-gradient(at top left, #2e1a47, #0c0a1a 70%);
+  background-color: #696565; /* Dark purple fallback */
+  background-image: radial-gradient(circle at center, #000000 0%, #0f0f1e 70%, #000000 100%);
   min-height: 100vh;
   overflow-x: hidden; /* Prevent horizontal scroll from animations */
 }
@@ -26,9 +26,9 @@ body::after {
   height: 100%;
   background-image: linear-gradient(
     to bottom,
-    rgba(18, 16, 32, 0) 0%,
-    rgba(18, 16, 32, 0.3) 50%,
-    rgba(18, 16, 32, 0) 100%
+    rgb(87, 83, 83) 100%,
+    rgb(41, 39, 39) 100%,
+    rgb(255, 253, 253) 100%
   );
   background-size: 100% 4px; /* Creates thin horizontal lines */
   animation: scan 10s linear infinite;
@@ -71,7 +71,7 @@ body::after {
 /* ================================================================== */
 h1, h2, h3 {
   font-family: 'Orbitron', sans-serif; /* The futuristic font */
-  text-shadow: 0 0 8px rgba(74, 222, 128, 0.4); /* Subtle Celo Green glow */
+  text-shadow: 0 0 8px rgb(41, 6, 243); /* Subtle Celo Green glow */
 }
 
 .app-container {
@@ -87,21 +87,21 @@ h1, h2, h3 {
   flex-wrap: wrap;
   gap: 1rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(74, 222, 128, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.623);
 }
 
 .app-header-title {
-  color: #4ade80; /* Celo Green */
+  color: rgb(146, 143, 143); /* Celo Green */
   font-size: 2.25rem;
   font-weight: 700;
 }
 
 .intro-text {
   font-size: 1.125rem;
-  color: #9ca3af;
+  color: #ffffff;
   margin: 2rem 0;
   max-width: 700px;
-  text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 0 5px rgb(0, 0, 0);
 }
 
 /* ================================================================== */
@@ -109,7 +109,7 @@ h1, h2, h3 {
 /* ================================================================== */
 .card {
   /* This creates the frosted glass effect */
-  background-color: rgba(30, 27, 49, 0.6);
+  background-color: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px); /* For Safari */
   
@@ -118,21 +118,21 @@ h1, h2, h3 {
   margin-bottom: 1.5rem;
   
   /* The glowing border effect */
-  border: 1px solid rgba(74, 222, 128, 0.2);
-  box-shadow: 0 0 20px rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(155, 180, 164, 0.2);
+  box-shadow: 0 0 20px rgba(48, 117, 182, 0.63);
 
   transition: all 0.3s ease;
 }
 
 .card:hover {
   border-color: rgba(74, 222, 128, 0.4);
-  box-shadow: 0 0 30px rgba(74, 222, 128, 0.2);
+  box-shadow: 0 0 30px rgba(48, 117, 182, 0.63);
 }
 
 .input-field {
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
-  border: 1px solid rgba(74, 222, 128, 0.3);
+  border: 1px solid rgba(0, 81, 255, 0.3);
   background-color: rgba(12, 10, 26, 0.8);
   color: white;
   margin-right: 0.5rem;
@@ -143,8 +143,8 @@ h1, h2, h3 {
 
 .input-field:focus {
   outline: none;
-  border-color: rgba(74, 222, 128, 0.8);
-  box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);
+  border-color: rgba(35, 70, 165, 0.8);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.438);
 }
 
 /* ================================================================== */
@@ -170,25 +170,25 @@ h1, h2, h3 {
   transform: translateY(0) scale(0.98);
 }
 .btn:disabled {
-  background-color: rgba(75, 85, 99, 0.5) !important;
-  border-color: rgba(75, 85, 99, 0.8) !important;
+  background-color: rgba(140, 140, 148, 0.377) !important;
+  border-color: rgba(9, 103, 235, 0.8) !important;
   cursor: not-allowed;
   opacity: 0.6;
 }
 .btn-approve {
-  background-color: #2563eb;
-  border-color: #3b82f6;
-  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+  background-color: #2f31b3;
+  border-color: #ffffff;
+  box-shadow: 0 0 15px rgba(61, 65, 70, 0.918);
 }
 .btn-vote {
-  background-color: #16a34a;
-  border-color: #22c55e;
-  box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+  background-color: #2f31b3;
+  border-color: #ffffff;
+  box-shadow: 0 0 15px rgba(244, 255, 248, 0);
 }
 .btn-admin {
-  background-color: #d97706;
-  border-color: #f59e0b;
-  box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+  background-color: #2f31b3;
+  border-color: #ffffff;
+  box-shadow: 0 0 15px rgba(61, 65, 70, 0.918);
 }
 
 /* ================================================================== */
@@ -199,8 +199,8 @@ h1, h2, h3 {
   display: inline-block;
   width: 20px;
   height: 20px;
-  border: 3px solid rgba(74, 222, 128, 0.2);
-  border-top-color: #4ade80;
+  border: 3px solid rgb(255, 255, 255);
+  border-top-color: #ffffff;
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-right: 10px;
@@ -213,7 +213,7 @@ h1, h2, h3 {
   margin-top: 4rem;
   color: rgba(156, 163, 175, 0.5);
   font-size: 0.9rem;
-  border-top: 1px solid rgba(74, 222, 128, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.486);
 }
 
 /* Mobile responsive styles remain similar */
